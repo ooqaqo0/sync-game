@@ -1,7 +1,6 @@
-SYNC 1.2 — modular framework
-启动：npm start（Node >=18，无外部依赖）；Render 的原部署配置不变。
-上传所有文件和子目录到原 GitHub 仓库根目录。
-server.js：房间、认证、HTTP、轮次切换；modes/index.js：注册模式；modes/choice.js：默契规则；modes/story.js：文字创作、逐个展示、互动、投票；data/*.json：题库；public/app.js：共享界面、房间、轮询；public/modes.js：模式界面；public/style.css：样式。
-新增模式：实现 id,label,start(room) => boolean,action(room,playerId,request,fail),view(room,playerId),done(room,player)；在 modes/index.js 注册，并在 server.js 的 next 与 create 允许列表中加入；前端 modeViews 注册对应界面。view 不应泄漏尚未公开的提交或身份令牌。新状态在 start 初始化，跨回合状态在 create/restart 初始化。所有操作验证当前阶段与回合。
-混合模式默认每4轮插入文字创作。文字模式不改变生命值；每局8道不重复文字题，耗尽后结束（混合模式也会在抽完时结束）。房主手动推进展示，无倒计时。投票暂允许投自己，平票共同获胜。报纸使用本地模板，不调用 AI。
-未来录音、绘画、淘汰、Boss：尚未实现；可以在模式注册表上扩展。房间数据仍在内存，重启丢失；不提供公网服务或数据库。
+SYNC 1.1.2 — 双版本测试版
+部署：将此目录内全部文件与子目录上传至原 GitHub 仓库根目录；Render Build: npm install; Start: npm start。Node >=18。旧文件可删除，不需数据库。HTTPS 是麦克风权限必要条件（localhost 除外）。
+普通版：仅普通默契。特别版：奇数轮普通默契，偶数轮从8种特殊玩法洗牌抽取，至少3人才有卧底。死亡关卡暂关闭；未实现启用逻辑。每人3血上限3；普通错扣1，平票并列最高均安全，未答扣1。特殊多数不扣血，表演与眼神例外。主人无奖励。淘汰者只观战；最后一人或60轮结束，60轮时剩余血最多者获胜（并列可共享）。无Boss。
+5秒选择；3秒独立结算自动前进，房主可跳过。文字/录音准备25秒、录音最长5秒、绘画40秒；实时猜画45秒，画师选题5秒；卧底文字20秒+投票5秒；眼神12秒，服务器收到两次点击时间差<=300ms为撞车。表演每件展示10秒，期间分别送花/蛋及1–5分评分（不能评自己，可改分），按平均分评冠军，第二奖励随机且不重复；其他活跃玩家扣1血。新闻是虚构模板，不接AI。绘画目前黑笔+清空；猜画精确匹配。录音播放受浏览器自动播放策略约束，可手动播放；不含实时语音。
+config.js：上限、结算时间、最长轮数、特殊列表。server.js：房间、调度、授权、结算。modes/choice.js：普通、小众、主人及新普通题库；data/choice.json：原题库；modes/performance.js：三类表演共用逻辑及题库；draw.js、undercover.js、nunchi.js：各自逻辑。public/app.js：公共界面；public/modes.js：模式界面；public/style.css：样式。
+房间和作品在内存中暂存，服务重启或房间闲置24小时后清空；每轮更换时旧作品释放。不保证断网或跨设备重连；同浏览器会话可刷新。录音和画作仅房内展示。浏览器联机、权限、网络延迟仍需实测。

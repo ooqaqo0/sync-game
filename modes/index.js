@@ -1,3 +1,1 @@
-// Register a new mode here. Each mode owns start/action/view/done.
-const modes=[require('./choice'),require('./story')];
-module.exports=Object.fromEntries(modes.map(m=>[m.id,m]));
+const choice=require('./choice'),performance=require('./performance');module.exports={normal:choice,minority:choice,owner:choice,story:performance,art:performance,sound:performance,draw:require('./draw'),undercover:require('./undercover'),nunchi:require('./nunchi')};
