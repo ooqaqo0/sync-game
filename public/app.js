@@ -45,7 +45,7 @@ function render(){
   if(overview){add('h2','房间总览');add('p','游戏仍在进行，倒计时不会暂停。','muted');button('返回当前关卡',()=>{overview=false;render()},'primary');return}
   if(s.phase==='end'){add('h1','GAME OVER','big');let max=Math.max(...s.players.filter(p=>!p.left).map(p=>p.hp));add('h2',max?'胜出：'+s.players.filter(p=>p.hp===max).map(p=>p.name).join(' / '):'全员淘汰');if(s.host)button('再来一局',()=>act('restart'),'primary');return}
 
-  add('p',`ROUND ${s.round} / ${labels[s.kind]}`,'tag');add('div','—','timer').id='timer';
+  add('p',`ROUND ${s.round} / ${labels[s.kind]}`,'tag');if(!(s.kind==='undercover'&&['clue','suspect'].includes(s.phase)))add('div','—','timer').id='timer';
   if(s.phase==='result'){resultView();return}
   if(s.phase==='intro'){introView();return}
   if(!s.alive&&!isGhostPlayable()){add('h1','幽灵观战中');add('p',`你已淘汰。等待下一个小游戏复活机会（剩余 ${s.revivesLeft} 次）。`,'muted');return}
